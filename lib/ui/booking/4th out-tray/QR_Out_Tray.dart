@@ -180,7 +180,7 @@ class _QR_OutOutTrayState extends State<QR_OutOutTray> {
                     link_Name: widget.link_Name,
                     link_Level: widget.link_Level,
                     Tray:widget.Tray,
-                    userNameUpdate: '',
+                    userNameUpdate: '', prodOrder: '',
                   );
                 },
               ),
@@ -259,7 +259,7 @@ class _QR_OutOutTrayState extends State<QR_OutOutTray> {
                   return textOutTray(
                     link_ID: widget.link_ID,
                     link_Name: widget.link_Name,
-                    link_Level: widget.link_Level, Tray: widget.Tray, userNameUpdate: '',
+                    link_Level: widget.link_Level, Tray: widget.Tray, userNameUpdate: '', prodOrder: '',
                   );
                 },
               ),

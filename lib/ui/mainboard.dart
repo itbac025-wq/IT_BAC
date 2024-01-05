@@ -2628,27 +2628,27 @@ class _MainBoardState extends State<MainBoard> {
           ),
         ),
         key: prodScaffoldKey,
-        floatingActionButton: FloatingActionButton(
-          backgroundColor: Color(0xff79DAE8),
-          onPressed: () {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) {
-                  return QR_Production(
-                    link_ID: widget.link_ID,
-                    link_Name: widget.link_Name,
-                    link_Level: widget.link_Level,
-                  );
-                },
-              ),
-            );
-          },
-          child: Icon(
-            Icons.qr_code_rounded,
-            color: ColorTheme.bacColor,
-          ),
-        ),
+        // floatingActionButton: FloatingActionButton(
+        //   backgroundColor: Color(0xff79DAE8),
+        //   onPressed: () {
+        //     Navigator.pushReplacement(
+        //       context,
+        //       MaterialPageRoute(
+        //         builder: (context) {
+        //           return QR_Production(
+        //             link_ID: widget.link_ID,
+        //             link_Name: widget.link_Name,
+        //             link_Level: widget.link_Level,
+        //           );
+        //         },
+        //       ),
+        //     );
+        //   },
+        //   child: Icon(
+        //     Icons.qr_code_rounded,
+        //     color: ColorTheme.bacColor,
+        //   ),
+        // ),
         body: LiquidPullToRefresh(
           animSpeedFactor: 2,
           backgroundColor: Colors.white,
@@ -2738,63 +2738,78 @@ class _MainBoardState extends State<MainBoard> {
                                         fontStyle: FontStyle.normal,
                                         letterSpacing: 0.2),
                                   ),
-                                  GestureDetector(
-                                      onTap: () {
-                                        print(item["Group"].toString());
-                                        Navigator.pushReplacement(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) {
-                                              return textOutTray(
-                                                link_ID: widget.link_ID,
-                                                link_Name: widget.link_Name,
-                                                link_Level: widget.link_Level,
-                                                Tray: item["Group"].toString(),
-                                                userNameUpdate: '',
-                                              );
-                                            },
-                                          ),
-                                        );
-                                        // updateProd(item["Group"].toString());
-                                      },
-                                      child: Icon(
-                                        MdiIcons.cartOutline,
-                                        size: 18,
-                                      )),
+                                  // GestureDetector(
+                                  //     onTap: () {
+                                  //       print(item["Group"].toString());
+                                  //       Navigator.pushReplacement(
+                                  //         context,
+                                  //         MaterialPageRoute(
+                                  //           builder: (context) {
+                                  //             return textOutTray(
+                                  //               link_ID: widget.link_ID,
+                                  //               link_Name: widget.link_Name,
+                                  //               link_Level: widget.link_Level,
+                                  //               Tray: item["Group"].toString(),
+                                  //               userNameUpdate: '',
+                                  //             );
+                                  //           },
+                                  //         ),
+                                  //       );
+                                  //       // updateProd(item["Group"].toString());
+                                  //     },
+                                  //     child: Icon(
+                                  //       MdiIcons.cartOutline,
+                                  //       size: 18,
+                                  //     )),
                                 ],
                               ),
                             ),
-                            GestureDetector(
-                              onTap: () {
-                                toggleItemVisibility(index);
-                              },
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                ),
-                                child: ListView.builder(
-                                  physics: const BouncingScrollPhysics(),
-                                  shrinkWrap: true,
-                                  itemCount: item["GroupOrder"].length,
-                                  itemBuilder: (context, index_2) {
-                                    Map<String, dynamic> item_2 =
-                                        item["GroupOrder"][index_2];
-                                    return Column(
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                              ),
+                              child: ListView.builder(
+                                physics: const BouncingScrollPhysics(),
+                                shrinkWrap: true,
+                                itemCount: item["GroupOrder"].length,
+                                itemBuilder: (context, index_2) {
+                                  Map<String, dynamic> item_2 =
+                                  item["GroupOrder"][index_2];
+                                  return GestureDetector(
+                                    onTap: (){
+                                      print(item_2["GroupOrder"].toString());
+                                      print(item["Group"].toString());
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) {
+                                            return textOutTray(
+                                              link_ID: widget.link_ID,
+                                              link_Name: widget.link_Name,
+                                              link_Level: widget.link_Level,
+                                              Tray: item["Group"].toString(),
+                                              userNameUpdate: '', prodOrder: item_2["GroupOrder"].toString(),
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    },
+                                    child: Column(
                                       crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      CrossAxisAlignment.start,
                                       children: [
                                         Container(
                                           decoration: BoxDecoration(
                                             border: (index_2 == 0)
                                                 ? null
                                                 : Border(
-                                                    top: BorderSide(
-                                                        color: Colors
-                                                            .grey.shade200,
-                                                        width: (itemVisibility[
-                                                                index])
-                                                            ? 2
-                                                            : 1)),
+                                                top: BorderSide(
+                                                    color: Colors
+                                                        .grey.shade200,
+                                                    width: (itemVisibility[
+                                                    index])
+                                                        ? 2
+                                                        : 1)),
                                           ),
                                           child: Padding(
                                             padding: const EdgeInsets.only(
@@ -2804,207 +2819,215 @@ class _MainBoardState extends State<MainBoard> {
                                                 right: 24),
                                             child: Row(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment.start,
+                                              MainAxisAlignment.spaceBetween,
                                               children: [
-                                                Icon(
-                                                  (itemVisibility[index])
-                                                      ? MdiIcons.menuUp
-                                                      : MdiIcons.menuDown,
-                                                  size: 18,
-                                                ),
-                                                SizedBox(
-                                                  width: 4,
-                                                ),
-                                                Text(
-                                                  item_2["GroupOrder"]
-                                                      .toString(),
-                                                  style: GoogleFonts.lato(
-                                                      textStyle:
+                                                Row(
+                                                  children: [
+                                                    // Icon(
+                                                    //   (itemVisibility[index])
+                                                    //       ? MdiIcons.menuUp
+                                                    //       : MdiIcons.menuDown,
+                                                    //   size: 18,
+                                                    // ),
+                                                    SizedBox(
+                                                      width: 4,
+                                                    ),
+                                                    Text(
+                                                      item_2["GroupOrder"]
+                                                          .toString(),
+                                                      style: GoogleFonts.lato(
+                                                          textStyle:
                                                           Theme.of(context)
                                                               .textTheme
                                                               .titleLarge,
-                                                      // color: Colors.red.shade400,
-                                                      color: Colors.black87,
-                                                      fontSize: 18,
-                                                      fontWeight:
+                                                          // color: Colors.red.shade400,
+                                                          color: Colors.black87,
+                                                          fontSize: 18,
+                                                          fontWeight:
                                                           FontWeight.w600,
-                                                      fontStyle:
+                                                          fontStyle:
                                                           FontStyle.normal,
-                                                      letterSpacing: 1),
+                                                          letterSpacing: 1),
+                                                    ),
+                                                  ],
                                                 ),
+                                                Icon(
+                                                  MdiIcons.cartOutline,
+                                                  size: 18,
+                                                )
                                               ],
                                             ),
                                           ),
                                         ),
                                         (itemVisibility[index])
                                             ? Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 12,
-                                                    right: 12,
-                                                    bottom: 8),
-                                                child: ListView.builder(
-                                                  physics:
-                                                      const BouncingScrollPhysics(),
-                                                  shrinkWrap: true,
-                                                  itemCount:
-                                                      item_2["GroupBatch"]
-                                                          .length,
-                                                  itemBuilder:
-                                                      (context, index_3) {
-                                                    Map<String, dynamic>
-                                                        item_3 =
-                                                        item_2["GroupBatch"]
-                                                            [index_3];
-                                                    // print("item_3 : " +
-                                                    //     item_3.toString());
-                                                    return Container(
-                                                      decoration: BoxDecoration(
-                                                        // color: (index_3 % 2 == 0) ? Colors.white : Colors.grey.shade200,
-                                                        color: Colors.white,
+                                          padding: const EdgeInsets.only(
+                                              left: 8,
+                                              right: 12,
+                                              bottom: 8),
+                                          child: ListView.builder(
+                                            physics:
+                                            const BouncingScrollPhysics(),
+                                            shrinkWrap: true,
+                                            itemCount:
+                                            item_2["GroupBatch"]
+                                                .length,
+                                            itemBuilder:
+                                                (context, index_3) {
+                                              Map<String, dynamic>
+                                              item_3 =
+                                              item_2["GroupBatch"]
+                                              [index_3];
+                                              // print("item_3 : " +
+                                              //     item_3.toString());
+                                              return Container(
+                                                decoration: BoxDecoration(
+                                                  // color: (index_3 % 2 == 0) ? Colors.white : Colors.grey.shade200,
+                                                  color: Colors.white,
 
-                                                        // color: (DateFormat("MM/dd/yyyy hh:mm:ss a")
-                                                        //     .parse(item_3["Items"][0][
-                                                        // "Timestamp_In_Time"]
-                                                        //     .toString())
-                                                        //     .isBefore(DateTime.now()) ==
-                                                        //     true) ? Colors.red.shade200 : Colors.white,
-                                                        // border: (item_2["GroupBatch"].length == index_3+1) ? null : Border(bottom: BorderSide(color: Colors.grey.shade200))
-                                                      ),
-                                                      child: Padding(
+                                                  // color: (DateFormat("MM/dd/yyyy hh:mm:ss a")
+                                                  //     .parse(item_3["Items"][0][
+                                                  // "Timestamp_In_Time"]
+                                                  //     .toString())
+                                                  //     .isBefore(DateTime.now()) ==
+                                                  //     true) ? Colors.red.shade200 : Colors.white,
+                                                  // border: (item_2["GroupBatch"].length == index_3+1) ? null : Border(bottom: BorderSide(color: Colors.grey.shade200))
+                                                ),
+                                                child: Padding(
+                                                  padding:
+                                                  const EdgeInsets
+                                                      .only(
+                                                    top: 0.0,
+                                                    bottom: 0.0,
+                                                  ),
+                                                  child: Column(
+                                                    children: [
+                                                      Padding(
                                                         padding:
-                                                            const EdgeInsets
-                                                                .only(
-                                                          top: 0.0,
-                                                          bottom: 0.0,
+                                                        const EdgeInsets
+                                                            .only(
+                                                          left: 0,
+                                                          right: 12,
                                                         ),
-                                                        child: Column(
+                                                        child: Row(
+                                                          crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .end,
                                                           children: [
-                                                            Padding(
-                                                              padding:
-                                                                  const EdgeInsets
-                                                                      .only(
-                                                                left: 12,
-                                                                right: 12,
-                                                              ),
-                                                              child: Row(
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .end,
-                                                                children: [
+                                                            Row(
+                                                              children: [
+                                                                Icon(
+                                                                  MdiIcons
+                                                                      .menuDown,
+                                                                  size:
+                                                                  18,
+                                                                  color: Colors
+                                                                      .transparent,
+                                                                ),
+                                                                SizedBox(
+                                                                  width:
+                                                                  4,
+                                                                ),
+                                                              ],
+                                                            ),
+                                                            Expanded(
+                                                              flex: 1,
+                                                              child:
+                                                              Container(
+                                                                decoration:
+                                                                BoxDecoration(
+                                                                  border: (index_3 ==
+                                                                      0)
+                                                                      ? null
+                                                                      : Border(
+                                                                    top: BorderSide(color: Colors.grey.shade200),
+                                                                  ),
+                                                                ),
+                                                                child:
+                                                                Padding(
+                                                                  padding:
+                                                                  const EdgeInsets.only(
+                                                                    top:
+                                                                    12.0,
+                                                                    bottom:
+                                                                    12.0,
+                                                                  ),
+                                                                  child:
                                                                   Row(
+                                                                    mainAxisAlignment:
+                                                                    MainAxisAlignment.spaceBetween,
                                                                     children: [
-                                                                      Icon(
-                                                                        MdiIcons
-                                                                            .menuDown,
-                                                                        size:
-                                                                            18,
-                                                                        color: Colors
-                                                                            .transparent,
+                                                                      Row(
+                                                                        children: [
+                                                                          Text(
+                                                                            item_3["Items"][0]["Material"].toString(),
+                                                                            style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: ColorTheme.blue_2, fontSize: 14, fontWeight: FontWeight.w700, fontStyle: FontStyle.normal, letterSpacing: 0.2),
+                                                                          ),
+                                                                          SizedBox(
+                                                                            width: 8,
+                                                                          ),
+                                                                          Container(
+                                                                            decoration: BoxDecoration(
+                                                                              // color: Color(0xff79DAE8),
+                                                                                borderRadius: BorderRadius.all(Radius.circular(4)),
+                                                                                border: Border.all(color: Colors.grey.shade200)),
+                                                                            child: Row(
+                                                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                                                              children: [
+                                                                                Text(
+                                                                                  "|",
+                                                                                  style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: Colors.transparent, fontSize: 12.5, fontWeight: FontWeight.w700, fontStyle: FontStyle.normal, letterSpacing: 0.2),
+                                                                                ),
+                                                                                Text(
+                                                                                  item_3["GroupBatch"].toString(),
+                                                                                  style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: Colors.black54, fontSize: 12.5, fontWeight: FontWeight.w500, fontStyle: FontStyle.normal, letterSpacing: 0.2),
+                                                                                ),
+                                                                                Text(
+                                                                                  "|",
+                                                                                  style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: Colors.transparent, fontSize: 12, fontWeight: FontWeight.w700, fontStyle: FontStyle.normal, letterSpacing: 0.2),
+                                                                                ),
+                                                                              ],
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
-                                                                      SizedBox(
-                                                                        width:
-                                                                            4,
+                                                                      Row(
+                                                                        mainAxisAlignment: MainAxisAlignment.end,
+                                                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                                                        children: [
+                                                                          Text(
+                                                                            item_3["TotalQty"].toString(),
+                                                                            style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: ColorTheme.blue_2, fontSize: 14, fontWeight: FontWeight.w700, fontStyle: FontStyle.normal, letterSpacing: 0.2),
+                                                                          ),
+                                                                          SizedBox(
+                                                                            width: 4,
+                                                                          ),
+                                                                          Text(
+                                                                            "PC",
+                                                                            style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: ColorTheme.blue_2, fontSize: 14, fontWeight: FontWeight.w400, fontStyle: FontStyle.normal, letterSpacing: 0.2),
+                                                                          ),
+                                                                        ],
                                                                       ),
                                                                     ],
                                                                   ),
-                                                                  Expanded(
-                                                                    flex: 1,
-                                                                    child:
-                                                                        Container(
-                                                                      decoration:
-                                                                          BoxDecoration(
-                                                                        border: (index_3 ==
-                                                                                0)
-                                                                            ? null
-                                                                            : Border(
-                                                                                top: BorderSide(color: Colors.grey.shade200),
-                                                                              ),
-                                                                      ),
-                                                                      child:
-                                                                          Padding(
-                                                                        padding:
-                                                                            const EdgeInsets.only(
-                                                                          top:
-                                                                              12.0,
-                                                                          bottom:
-                                                                              12.0,
-                                                                        ),
-                                                                        child:
-                                                                            Row(
-                                                                          mainAxisAlignment:
-                                                                              MainAxisAlignment.spaceBetween,
-                                                                          children: [
-                                                                            Row(
-                                                                              children: [
-                                                                                Text(
-                                                                                  item_3["Items"][0]["Material"].toString(),
-                                                                                  style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: ColorTheme.blue_2, fontSize: 14, fontWeight: FontWeight.w700, fontStyle: FontStyle.normal, letterSpacing: 0.2),
-                                                                                ),
-                                                                                SizedBox(
-                                                                                  width: 8,
-                                                                                ),
-                                                                                Container(
-                                                                                  decoration: BoxDecoration(
-                                                                                      // color: Color(0xff79DAE8),
-                                                                                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                                                                                      border: Border.all(color: Colors.grey.shade200)),
-                                                                                  child: Row(
-                                                                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                                                                    children: [
-                                                                                      Text(
-                                                                                        "|",
-                                                                                        style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: Colors.transparent, fontSize: 12.5, fontWeight: FontWeight.w700, fontStyle: FontStyle.normal, letterSpacing: 0.2),
-                                                                                      ),
-                                                                                      Text(
-                                                                                        item_3["GroupBatch"].toString(),
-                                                                                        style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: Colors.black54, fontSize: 12.5, fontWeight: FontWeight.w500, fontStyle: FontStyle.normal, letterSpacing: 0.2),
-                                                                                      ),
-                                                                                      Text(
-                                                                                        "|",
-                                                                                        style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: Colors.transparent, fontSize: 12, fontWeight: FontWeight.w700, fontStyle: FontStyle.normal, letterSpacing: 0.2),
-                                                                                      ),
-                                                                                    ],
-                                                                                  ),
-                                                                                ),
-                                                                              ],
-                                                                            ),
-                                                                            Row(
-                                                                              mainAxisAlignment: MainAxisAlignment.end,
-                                                                              crossAxisAlignment: CrossAxisAlignment.end,
-                                                                              children: [
-                                                                                Text(
-                                                                                  item_3["TotalQty"].toString(),
-                                                                                  style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: ColorTheme.blue_2, fontSize: 14, fontWeight: FontWeight.w700, fontStyle: FontStyle.normal, letterSpacing: 0.2),
-                                                                                ),
-                                                                                SizedBox(
-                                                                                  width: 4,
-                                                                                ),
-                                                                                Text(
-                                                                                  "PC",
-                                                                                  style: GoogleFonts.lato(textStyle: Theme.of(context).textTheme.titleLarge, color: ColorTheme.blue_2, fontSize: 14, fontWeight: FontWeight.w400, fontStyle: FontStyle.normal, letterSpacing: 0.2),
-                                                                                ),
-                                                                              ],
-                                                                            ),
-                                                                          ],
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                ],
+                                                                ),
                                                               ),
                                                             ),
                                                           ],
                                                         ),
                                                       ),
-                                                    );
-                                                  },
+                                                    ],
+                                                  ),
                                                 ),
-                                              )
+                                              );
+                                            },
+                                          ),
+                                        )
                                             : Container()
                                       ],
-                                    );
-                                  },
-                                ),
+                                    ),
+                                  );
+                                },
                               ),
                             ),
                           ],
