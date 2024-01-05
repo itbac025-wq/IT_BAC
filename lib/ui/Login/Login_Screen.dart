@@ -42,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(4.0),
-                        child: Text("Version 1.1.0",
+                        child: Text("Version 2.0.0",
                           style: GoogleFonts.lato(
                               color: Colors.black45,
                               textStyle: Theme

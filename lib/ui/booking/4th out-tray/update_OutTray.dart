@@ -14,7 +14,14 @@ import 'package:dry_material/tool/api.dart';
 import '../../../tool/design.dart';
 
 class textOutTray extends StatefulWidget {
-  const textOutTray({Key? key, required this.link_ID, required this.link_Name, required this.link_Level, required this.Tray, required this.userNameUpdate}) : super(key: key);
+  const textOutTray(
+      {Key? key,
+      required this.link_ID,
+      required this.link_Name,
+      required this.link_Level,
+      required this.Tray,
+      required this.userNameUpdate, required this.prodOrder})
+      : super(key: key);
 
   final String link_ID;
   final String link_Name;
@@ -22,6 +29,8 @@ class textOutTray extends StatefulWidget {
 
   final String Tray;
   final String userNameUpdate;
+
+  final String prodOrder;
 
   @override
   State<textOutTray> createState() => _textOutTrayState();
@@ -59,9 +68,8 @@ class _textOutTrayState extends State<textOutTray> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      // child: Text("AAAA"),
-        child: showContent(context)
-    );
+        // child: Text("AAAA"),
+        child: showContent(context));
   }
 
   Widget showContent(context) {
@@ -95,13 +103,14 @@ class _textOutTrayState extends State<textOutTray> {
       ),
     );
   }
+
   //TODO - block back
   Future<bool> _onWillPop() async {
     return false; //<-- SEE HERE
   }
 
-  Content(){
-    return  WillPopScope(
+  Content() {
+    return WillPopScope(
       onWillPop: _onWillPop,
       child: Scaffold(
         resizeToAvoidBottomInset: true,
@@ -119,7 +128,8 @@ class _textOutTrayState extends State<textOutTray> {
                       link_Level: widget.link_Level,
                       link_Name: widget.link_Name,
                       link_ID: widget.link_ID,
-                      tabNumber: 3, prodSearch: '',
+                      tabNumber: 3,
+                      prodSearch: '',
                     );
                   },
                 ),
@@ -143,83 +153,90 @@ class _textOutTrayState extends State<textOutTray> {
         ),
         body: SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.only(top: 8.0),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 16.0, right: 16),
-                child: ListView(
-                  physics: const BouncingScrollPhysics(),
-                  shrinkWrap: true,
+          padding: const EdgeInsets.only(top: 8.0),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 16.0, right: 16),
+            child: ListView(
+              physics: const BouncingScrollPhysics(),
+              shrinkWrap: true,
+              children: [
+                // for (var i in getQtyBatch_API)
+                Column(
                   children: [
-                    // for (var i in getQtyBatch_API)
-                    Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(40.0),
-                          child: TextField(
-                            scrollPadding: EdgeInsets.only(
-                                bottom:
-                                MediaQuery.of(context).size.height * 0.16),
-                            readOnly: false,
-                            controller: idTextField,
-                            focusNode: _focus,
-                            autofocus: true,
-                            obscureText: false,
-                            onTap: () {},
-                            onSubmitted: (value) {
-                              if (value.toString().length < 6) {
-                                // _showToast();
-                              }
-                              // idTextField.clear();
-                              // setState(() {});
-                            },
-                            onChanged: (value) async {
-                              print("idTextField.text.length : " + idTextField.text.length.toString());
-                              if(idTextField.text.length == 1){
-                                setState(() {
-                                  idTextField.text = "";
-                                  idTextField.clear();
-                                });
-                              }else if(idTextField.text.length > 1){
-                                setState(() {
-                                  idTextField.text = value.split("|").first.toString().toUpperCase();
-
-                                });
-                                await checkUser(value.split("|").first.toString().toUpperCase());
-
-                              }
-                              setState(() {});
-                            },
-                            style: TextStyle(
-                                color: Colors.black, fontWeight: FontWeight.w500),
-                            decoration: InputDecoration(
-                              fillColor: Colors.white,
-                              filled: true,
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius:
-                                BorderRadius.all(Radius.circular(8)),
-                                borderSide: BorderSide(color: Colors.black26),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius:
-                                BorderRadius.all(Radius.circular(8)),
-                                borderSide: BorderSide(color: Colors.black26),
-                              ),
-                              hintText: 'scan employee card...',
-                              hintStyle: TextStyle(color: Colors.black38),
-                              // labelText: 'Employee ID',
-                              // labelStyle: TextStyle(
-                              //   color: Colors.blue,
-                              // ),
-                              suffixIcon: (idTextField.text.length > 0) ? GestureDetector(
+                    Padding(
+                      padding: const EdgeInsets.all(40.0),
+                      child: TextField(
+                        scrollPadding: EdgeInsets.only(
+                            bottom: MediaQuery.of(context).size.height * 0.16),
+                        readOnly: false,
+                        controller: idTextField,
+                        focusNode: _focus,
+                        autofocus: true,
+                        obscureText: false,
+                        onTap: () {},
+                        onSubmitted: (value) {
+                          if (value.toString().length < 6) {
+                            // _showToast();
+                          }
+                          // idTextField.clear();
+                          // setState(() {});
+                        },
+                        onChanged: (value) async {
+                          print("idTextField.text.length : " +
+                              idTextField.text.length.toString());
+                          if (idTextField.text.length == 1) {
+                            setState(() {
+                              idTextField.text = "";
+                              idTextField.clear();
+                            });
+                          } else if (idTextField.text.length > 1) {
+                            setState(() {
+                              idTextField.text = value
+                                  .split("|")
+                                  .first
+                                  .toString()
+                                  .toUpperCase();
+                            });
+                            await checkUser(value
+                                .split("|")
+                                .first
+                                .toString()
+                                .toUpperCase());
+                          }
+                          setState(() {});
+                        },
+                        style: TextStyle(
+                            color: Colors.black, fontWeight: FontWeight.w500),
+                        decoration: InputDecoration(
+                          fillColor: Colors.white,
+                          filled: true,
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(8)),
+                            borderSide: BorderSide(color: Colors.black26),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(8)),
+                            borderSide: BorderSide(color: Colors.black26),
+                          ),
+                          hintText: 'scan employee card...',
+                          hintStyle: TextStyle(color: Colors.black38),
+                          // labelText: 'Employee ID',
+                          // labelStyle: TextStyle(
+                          //   color: Colors.blue,
+                          // ),
+                          suffixIcon: (idTextField.text.length > 0)
+                              ? GestureDetector(
                                   onTap: () {
                                     setState(() {
                                       idTextField.text = "";
                                       idTextField.clear();
                                     });
-                                    print("idTextField.text.length : " + idTextField.text.length.toString());
+                                    print("idTextField.text.length : " +
+                                        idTextField.text.length.toString());
                                   },
                                   child: Icon(Icons.clear_rounded,
-                                      color: Colors.black45)) :GestureDetector(
+                                      color: Colors.black45))
+                              : GestureDetector(
                                   onTap: () {
                                     Navigator.push(
                                       context,
@@ -228,8 +245,8 @@ class _textOutTrayState extends State<textOutTray> {
                                           child: QR_OutOutTray(
                                             link_ID: widget.link_ID,
                                             link_Name: widget.link_Name,
-                                            link_Level: widget.link_Level, Tray: widget.Tray,
-
+                                            link_Level: widget.link_Level,
+                                            Tray: widget.Tray,
                                           ),
                                           inheritTheme: true,
                                           ctx: context),
@@ -237,17 +254,15 @@ class _textOutTrayState extends State<textOutTray> {
                                   },
                                   child: Icon(Icons.qr_code_rounded,
                                       color: Colors.black45)),
-                            ),
-                          ),
                         ),
-
-                      ],
+                      ),
                     ),
                   ],
                 ),
-              ),
-            )),
-
+              ],
+            ),
+          ),
+        )),
       ),
     );
   }
@@ -262,7 +277,7 @@ class _textOutTrayState extends State<textOutTray> {
       msgStyle: TextStyle(fontSize: textScale * 18),
       msgAlign: TextAlign.center,
       titleStyle: TextStyle(
-          fontSize: textScale * 24,
+          fontSize: textScale * 22,
           fontWeight: FontWeight.bold,
           color: Colors.blue.shade700),
       lottieBuilder: Lottie.network(
@@ -316,7 +331,7 @@ class _textOutTrayState extends State<textOutTray> {
           icon: Icon(
             Icons.check_circle_rounded,
             color: Colors.black87,
-            size: 20,
+            size: 16,
           ),
         ),
       ],
@@ -337,17 +352,16 @@ class _textOutTrayState extends State<textOutTray> {
       var res = response.data;
       print("${res}");
 
-      if(res.toString() == "1"){
+      if (res.toString() == "1") {
         updateTrayDialog(context, userName);
         // await updateProd(widget.Tray, userName);
-      }else{
+      } else {
         dryerDialog(context);
         setState(() {
           idTextField.clear();
           idTextField.text = "";
         });
       }
-
     } on DioError catch (e) {
       print(e);
     }
@@ -355,6 +369,10 @@ class _textOutTrayState extends State<textOutTray> {
 
   Future<void> updateProd(String Trayy, String userName) async {
     try {
+      print(widget.Tray);
+      print(userName.trim().toUpperCase());
+      print(widget.prodOrder);
+
       Response response;
       Dio dio = Dio();
       dio.options.baseUrl = apiLink.urlAPI;
@@ -363,6 +381,7 @@ class _textOutTrayState extends State<textOutTray> {
       FormData formData = FormData.fromMap({
         "Tray": widget.Tray.trim(),
         "Username_Out": userName.trim().toUpperCase(),
+        "Production_Order": widget.prodOrder.trim()
       });
       response = await dio.post("updateTray", data: formData);
       var res = response.data;
@@ -375,7 +394,9 @@ class _textOutTrayState extends State<textOutTray> {
             return MainBoard(
               link_ID: widget.link_ID,
               link_Name: widget.link_Name,
-              link_Level: widget.link_Level, tabNumber: 3, prodSearch: '',
+              link_Level: widget.link_Level,
+              tabNumber: 3,
+              prodSearch: '',
             );
           },
         ),
